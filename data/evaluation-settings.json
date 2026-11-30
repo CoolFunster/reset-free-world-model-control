@@ -1,0 +1,38 @@
+{
+  "point": {
+    "training_moves": 60000,
+    "training_seed": 0,
+    "starts": 20,
+    "moves_per_trial": 100,
+    "goal_radius_maze_units": 0.2,
+    "goal_xy": [
+      0,
+      8
+    ],
+    "example_start": 4,
+    "evaluated_checkpoint_sha256": "90eda42284575152cff68d7e7825469aa9aa5ba047c609ca1e33fa720727b65d",
+    "evaluation_index_sha256": "1a97186212061883a32ed560c919867aaccbf23ac9299735d4d67d0a57ab8db8",
+    "forecast_iqe_replan_threshold": 2.0,
+    "near_goal_iqe_replan_threshold": 10.0
+  },
+  "sawyer": {
+    "training_moves": 446000,
+    "training_seed": 0,
+    "starts": 10,
+    "planner_repeats_per_start": 2,
+    "moves_per_trial": 300,
+    "handle_radius_mm": 20,
+    "final_hold_moves": 10,
+    "evaluation_replanning": "every move",
+    "example_held": {
+      "start": 3,
+      "planner_repeat": 1
+    },
+    "example_reopened": {
+      "start": 1,
+      "planner_repeat": 1
+    },
+    "evaluated_checkpoint_sha256": "6dbeea09f1bda970c1e6ed470f21272bd271a46f91ee0a11cd6a3f437f3e6d21",
+    "evaluation_index_sha256": "40593df9a200407ab6f516d0fd48b5958525f10ef91ae83b630205083b4a6ad0"
+  }
+}
