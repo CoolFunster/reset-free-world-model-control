@@ -1,0 +1,500 @@
+{
+ "schema": "tabletop-candidate-v1",
+ "description": "Door 300k, the 2026-12-20 matched candidate recipe with two changes: the world model is the belief-state model (world.kind belief: mixture-of-4 diagonal Gaussian beliefs fed back without sampling, cached causal trunk, bf16, batch 256, Curious Replay; curriculum 1-40 at the first refit, 1,000-update warm starts, a deep 16/40 fit every 10th refit; imagined rollouts carry the belief and show policies one observation drawn from it), and explorer_reward.progress_refit_old on.",
+ "seed": 0,
+ "environment_seed": 0,
+ "environment": {
+  "task": "sawyer_door",
+  "runtime": "/home/mpriam/.codex/worktrees/morefree-iqe-core/algo-asap/morefree_research/jax_morefree/runs/native_runtime_recovery_20261101",
+  "python": "/home/mpriam/git/algo-asap/.venv-sawyer-runtime/python38/bin/python3.8",
+  "port": 19632,
+  "commits": {
+   "MoReFree": "c390568131c5ee3d4b2e23800d378b4a32909b0d",
+   "gym018": "2c50315aabab8e5d25a59bb12b430a18e152f01f",
+   "metaworld": "18118a28c06893da0f363786696cc792457b062b"
+  },
+  "mujoco_sha256": "9e7ffba152bff0e4e889e2fddf3850785fb5da28ebd05adbb6f4daaa34e3bd21",
+  "dependencies": "/mnt/c/home/mpriam/.codex/worktrees/morefree-fetch-pick/algo-asap/results/point-umaze-authors-paper-reproduction/legacy-deps",
+  "observation_size": 7,
+  "action_size": 4,
+  "door_workspace": "morefree"
+ },
+ "storage": {
+  "archive_dir": "/mnt/c/home/mpriam/.codex/worktrees/morefree-fetch-pick/algo-asap/results/morefree-remaining-benchmarks/door-candidate-belief-300k-seed0",
+  "cache": "/mnt/c/home/mpriam/.codex/worktrees/morefree-fetch-pick/algo-asap/results/morefree-remaining-benchmarks/door-candidate-jax-cache"
+ },
+ "run": {
+  "moves": 300000,
+  "prefill": 3000,
+  "random_chunk": 300,
+  "refit_every": 3000,
+  "evaluate_every": 10000,
+  "early_stop_consecutive": 2,
+  "scheduled_resets": [
+   200000
+  ],
+  "reset_every": 200000
+ },
+ "splits": {
+  "window": 1000,
+  "block": 200,
+  "test_every": 10
+ },
+ "refit": {
+  "parallel": true
+ },
+ "learner": {
+  "history": 16,
+  "horizon": 40,
+  "minimum_std": 0.001,
+  "validation_windows": 64,
+  "transition": {
+   "width": 80,
+   "heads": 4,
+   "blocks": 3,
+   "components": 4,
+   "sigma_floor": 0.0025,
+   "token_width": 3
+  },
+  "distance": {
+   "encoder": {
+    "width": 64,
+    "blocks": 2,
+    "heads": 4,
+    "feed_forward_width": 128
+   },
+   "iqe": {
+    "num_critics": 2,
+    "embedding_size": 256,
+    "components": 16,
+    "initial_raw_alpha": -1.0,
+    "negatives": 16,
+    "epsilon": 0.25,
+    "push_beta": 0.1,
+    "push_offset": 15.0,
+    "initial_lagrange": 0.01,
+    "learning_rate": 0.0001,
+    "dual_learning_rate": 0.01,
+    "adam_epsilon": 1e-08,
+    "matmul_dtype": "float32",
+    "activation_dtype": "float32"
+   }
+  },
+  "policy": {
+   "hidden_layers": [
+    256,
+    256
+   ],
+   "initial_std": 0.3,
+   "min_std": 0.05,
+   "max_std": 0.8
+  },
+  "branches": {
+   "span": 17,
+   "perturb_prefix": 8,
+   "mix": 0.45,
+   "forks": 128,
+   "observed_batch": 128,
+   "imagined_batch": 32
+  },
+  "actor_training": {
+   "pairs_per_source": 8,
+   "bank_size": 128,
+   "late_start": [
+    21,
+    32
+   ],
+   "policy_prefix": [
+    16,
+    32
+   ]
+  },
+  "fitting": {
+   "world": {
+    "batch": 64,
+    "block_updates": 25,
+    "validate_every": 2000,
+    "patience_checks": 8,
+    "min_updates": 48000,
+    "min_gain": 0.05,
+    "learning_rate": 0.0001,
+    "gradient_clip": 5.0,
+    "curious_replay": {
+     "c": 10000.0,
+     "beta": 0.7,
+     "alpha": 0.7,
+     "epsilon": 0.01,
+     "initial_priority": 100000.0
+    }
+   },
+   "distance": {
+    "block_updates": 25,
+    "validate_every": 1000,
+    "patience_checks": 6,
+    "min_updates": 4000,
+    "min_gain": 0.005,
+    "maximum_updates": 30000,
+    "relative_min_gain": 0.01
+   },
+   "policy": {
+    "block_updates": 25,
+    "validate_every": 250,
+    "patience_checks": 8,
+    "min_updates": 2000,
+    "min_gain": 0.05,
+    "learning_rate": 0.0003,
+    "gradient_clip": 5.0,
+    "entropy_weight": 0.0003,
+    "maximum_updates": 12000,
+    "relative_min_gain": 0.01
+   }
+  },
+  "goal_components": {
+   "iqe_architecture": {
+    "memory_tokens": 3,
+    "endpoint": "normalized last observation and last one-action displacement"
+   },
+   "iqe_data": {
+    "future_moves": 40,
+    "max_gap": 17,
+    "forks": 128,
+    "perturb_prefix": 8,
+    "mix": 0.45,
+    "observed_rows": 128,
+    "imagined_rows": 32,
+    "held_batch_multiplier": 4
+   },
+   "policy_architecture": {
+    "width": 32,
+    "blocks": 2,
+    "heads": 4,
+    "feed_forward_width": 64,
+    "embedding_size": 32,
+    "memory_tokens": 3
+   }
+  }
+ },
+ "world": {
+  "kind": "belief",
+  "model": {
+   "components": 4,
+   "width": 80,
+   "heads": 4,
+   "blocks": 3,
+   "dequantization_sd": 0.0025,
+   "bf16": true
+  },
+  "curious_replay": {
+   "c": 10000.0,
+   "beta": 0.7,
+   "alpha": 0.7,
+   "epsilon": 0.01,
+   "initial_priority": 100000.0
+  },
+  "fit": {
+   "batch": 256,
+   "learning_rate": 0.0003,
+   "gradient_clip": 5.0,
+   "validate_every": 1000,
+   "validation_windows": 2048,
+   "validation_batch": 512,
+   "validation_moves": 40,
+   "cap": 60000,
+   "patience": 8,
+   "relative_gain": 0.01,
+   "curriculum": [
+    1,
+    4,
+    8,
+    16,
+    40
+   ],
+   "warm_ks": [
+    1,
+    8,
+    40
+   ],
+   "warm_updates": 1000,
+   "deep_every": 10,
+   "deep_stages": [
+    16,
+    40
+   ]
+  }
+ },
+ "explorer_reward": {
+  "weights": [
+   0.1,
+   0.9
+  ],
+  "samples": {
+   "train": 100000,
+   "validation": 8192
+  },
+  "feature_std_floor": 0.01,
+  "density": {
+   "components": 16,
+   "batch": 1024,
+   "variance_floor": 0.01,
+   "validate_every": 1,
+   "cap": 1000,
+   "patience": 8,
+   "relative_gain": 0.01
+  },
+  "error": {
+   "hidden": [
+    128,
+    128
+   ],
+   "batch": 256,
+   "learning_rate": 0.001,
+   "gradient_clip": 5.0,
+   "block_updates": 25,
+   "validate_every": 250,
+   "cap": 100000,
+   "patience": 8,
+   "relative_gain": 0.01
+  },
+  "error_signal": "progress",
+  "progress_window": 5,
+  "rarity_error_boost": true,
+  "progress_refit_old": true
+ },
+ "iqe_fit": {
+  "block_updates": 25,
+  "validate_every": 1000,
+  "cap": 300000,
+  "patience": 8,
+  "relative_gain": 0.01
+ },
+ "iqe_bank": {
+  "rollouts": 4096,
+  "chunk": 512
+ },
+ "task_policy": {
+  "starts": 32,
+  "rollouts": 16,
+  "noise_sequences": 4,
+  "epochs": 4,
+  "minibatches": 10,
+  "discount": 0.99,
+  "gae": 0.95,
+  "clip": 0.2,
+  "validation_pairs": 512,
+  "validate_every": 25,
+  "cap": 120000,
+  "actor": {
+   "learning_rate": 0.0003,
+   "gradient_clip": 5.0,
+   "entropy_weight": 0.0003,
+   "kl_target": 0.03
+  },
+  "critic": {
+   "hidden": [
+    256,
+    256
+   ],
+   "learning_rate": 0.0003,
+   "gradient_clip": 5.0
+  },
+  "patience": 8,
+  "relative_gain": 0.01,
+  "fresh_each_refit": true
+ },
+ "arrival": {
+  "hidden": [
+   256,
+   256
+  ],
+  "learning_rate": 0.0003,
+  "gradient_clip": 5.0,
+  "batch": 512,
+  "block_updates": 25,
+  "validate_every": 250,
+  "cap": 100000,
+  "tau": 2.0,
+  "max_goal_moves": 80,
+  "unrelated_fraction": 0.25,
+  "train_pairs": 98304,
+  "validation_pairs": 16384,
+  "label_chunk": 4096,
+  "label_segment": 8,
+  "patience": 8,
+  "relative_gain": 0.01
+ },
+ "explorer": {
+  "policy": {
+   "hidden_layers": [
+    256,
+    256
+   ],
+   "initial_std": 0.3,
+   "min_std": 0.05,
+   "max_std": 0.8
+  },
+  "starts": 32,
+  "rollouts": 16,
+  "noise_sequences": 4,
+  "epochs": 4,
+  "minibatches": 10,
+  "discount": 0.99,
+  "gae": 0.95,
+  "clip": 0.2,
+  "validation_starts": 128,
+  "validate_every": 25,
+  "cap": 120000,
+  "actor": {
+   "learning_rate": 0.0003,
+   "gradient_clip": 5.0,
+   "entropy_weight": 0.0003,
+   "kl_target": 0.03
+  },
+  "critic": {
+   "hidden": [
+    256,
+    256
+   ],
+   "learning_rate": 0.0003,
+   "gradient_clip": 5.0
+  },
+  "patience": 8,
+  "relative_gain": 0.01,
+  "fresh_each_refit": true
+ },
+ "collection": {
+  "arrival_iqe": 2.0,
+  "candidates": 32,
+  "candidate_spacing": 40,
+  "pick": "proportional"
+ },
+ "evaluation": {
+  "moves": 300,
+  "goals": [
+   [
+    0.29072163,
+    0.74286009,
+    0.10003595,
+    1.0,
+    0.29072163,
+    0.74286009,
+    0.10003595
+   ],
+   [
+    0.06674623,
+    0.4899739,
+    0.10003595,
+    1.0,
+    0.06674623,
+    0.4899739,
+    0.10003595
+   ],
+   [
+    0.0984093,
+    0.50502646,
+    0.10003595,
+    1.0,
+    0.0984093,
+    0.50502646,
+    0.10003595
+   ],
+   [
+    0.26121292,
+    0.66894114,
+    0.10003595,
+    1.0,
+    0.26121292,
+    0.66894114,
+    0.10003595
+   ],
+   [
+    0.0614571,
+    0.48779008,
+    0.10003595,
+    1.0,
+    0.0614571,
+    0.48779008,
+    0.10003595
+   ],
+   [
+    0.23017898,
+    0.61911494,
+    0.10003595,
+    1.0,
+    0.23017898,
+    0.61911494,
+    0.10003595
+   ],
+   [
+    0.06074579,
+    0.48750326,
+    0.10003595,
+    1.0,
+    0.06074579,
+    0.48750326,
+    0.10003595
+   ],
+   [
+    0.20120294,
+    0.58404213,
+    0.10003595,
+    1.0,
+    0.20120294,
+    0.58404213,
+    0.10003595
+   ],
+   [
+    0.06405201,
+    0.48885015,
+    0.10003595,
+    1.0,
+    0.06405201,
+    0.48885015,
+    0.10003595
+   ],
+   [
+    0.16026968,
+    0.5458808,
+    0.10003595,
+    1.0,
+    0.16026968,
+    0.5458808,
+    0.10003595
+   ],
+   [
+    0.03738674,
+    0.4789647,
+    0.10003595,
+    1.0,
+    0.03738674,
+    0.4789647,
+    0.10003595
+   ],
+   [
+    0.10315402,
+    0.50759125,
+    0.10003595,
+    1.0,
+    0.10315402,
+    0.50759125,
+    0.10003595
+   ],
+   [
+    0.26392028,
+    0.6742151,
+    0.10003595,
+    1.0,
+    0.26392028,
+    0.6742151,
+    0.10003595
+   ]
+  ],
+  "seed_scale": 1,
+  "seed_offset": 900000,
+  "gap_dimensions": [
+   4,
+   5,
+   6
+  ],
+  "radius": 0.08
+ }
+}

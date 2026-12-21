@@ -1,0 +1,10 @@
+{
+ "archive": "/mnt/c/home/mpriam/.codex/worktrees/morefree-fetch-pick/algo-asap/results/morefree-remaining-benchmarks/door-candidate-belief-300k-seed0",
+ "state": {
+  "state": "states/0030000_boundary",
+  "size": 30000,
+  "tag": "boundary",
+  "unix": 1797836882.5293748
+ },
+ "config_sha256": "72886b56a7db95840c92fbb1d7cb6a54ffd95e33b96f24074eced51e88df229c"
+}
